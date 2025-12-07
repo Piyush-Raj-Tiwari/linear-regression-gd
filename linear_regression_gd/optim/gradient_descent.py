@@ -1,7 +1,3 @@
-"""Gradient descent optimizers.
-
-   Currently includes a simple batch gradient descent implementation.
-"""
 
 from __future__ import annotations
 
@@ -26,23 +22,7 @@ def batch_gradient_descent(
     tol: float = 1e-6,
     verbose: bool = False,
 ) -> Tuple[np.ndarray, np.ndarray]:
-    """Run batch gradient descent and return (weights, cost_history).
-
-    Parameters
-    ----------
-    X_bias
-        Feature matrix with bias column (m, n+1).
-    y
-        Target vector shape (m, ).
-    lr
-        Learning rate.
-    n_iters
-        Maximum iterations.
-    tol
-        Early stopping on absolute cost change.
-    verbose
-        If True, prints progress.
-    """
+    
     m, n_plus_1 = X_bias.shape
     weights = np.zeros((n_plus_1,), dtype=np.float64)
     cost_history = np.zeros((n_iters,), dtype=np.float64)

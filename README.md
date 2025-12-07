@@ -22,7 +22,5 @@ pytest
 ```
 
 ## Project Layout
-
-See the top of this repository for the recommended project layout. The
 `linear_regression_gd` package contains the modelling code while the
 `examples/` and `tests/` folders show usage and simple unit tests.

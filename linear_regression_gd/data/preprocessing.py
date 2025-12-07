@@ -1,4 +1,3 @@
-"""Preprocessing helpers: conversions, adding bias, train-test split, scaling."""
 
 from __future__ import annotations
 
@@ -9,10 +8,7 @@ import pandas as pd
 
 
 def to_numpy_2d(X: pd.DataFrame | pd.Series | np.ndarray) -> np.ndarray:
-    """Convert array-like or pandas objects to 2D numpy array of floats.
-
-    Ensures a 2D shape (n_samples, n_features).
-    """
+    
     if isinstance(X, pd.Series):
         arr = X.to_numpy().reshape(-1, 1)
     elif isinstance(X, pd.DataFrame):
@@ -30,10 +26,7 @@ def to_numpy_2d(X: pd.DataFrame | pd.Series | np.ndarray) -> np.ndarray:
 
 
 def add_bias(X: np.ndarray) -> np.ndarray:
-    """Prepend a column of ones for the bias/intercept term.
-
-    Input X shape: (m, n) -> Output shape: (m, n + 1)
-    """
+    
     m = X.shape[0]
     ones = np.ones((m, 1), dtype=np.float64)
     return np.hstack([ones, X])
@@ -45,10 +38,7 @@ def train_test_split(
     test_size: float = 0.2,
     random_state: Optional[int] = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
-    """Simple train/test split without sklearn dependency.
-
-    Returns X_train, X_test, y_train, y_test as pandas structures (DataFrame/Series).
-    """
+    
     if not 0.0 < test_size < 1.0:
         raise ValueError("test_size must be between 0 and 1")
 

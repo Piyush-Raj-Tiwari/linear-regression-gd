@@ -15,8 +15,6 @@ def generate_linear_data(
     random_state: Optional[int] = None,
 ) -> Tuple[pd.DataFrame, pd.Series, np.ndarray]:
     """Generate y = intercept + X @ coefs + noise.
-
-    Returns X (DataFrame), y (Series) and true_weights (numpy array including intercept).
     """
     rng = np.random.default_rng(random_state)
     X = rng.random(size=(n_samples, n_features))

@@ -1,9 +1,3 @@
-"""Linear regression model implemented with batch gradient descent.
-
-This module defines the `LinearRegressionGD` class which focuses on model
-behaviour (fit/predict). It relies on utility modules for validation,
-preprocessing, metrics and optimization.
-"""
 
 from __future__ import annotations
 
@@ -20,34 +14,7 @@ from ..metrics.regression import mean_squared_error
 
 
 class LinearRegressionGD:
-    """Multivariate Linear Regression using Batch Gradient Descent.
-
-    This class implements a scikit-learn-like interface with `.fit()` and
-    `.predict()` methods. It delegates preprocessing and optimization to
-    utility modules so the class remains focused and testable.
-
-    Parameters
-    ----------
-    learning_rate:
-        Step size for gradient descent.
-    n_iterations:
-        Maximum number of iterations.
-    tolerance:
-        Early stopping threshold on change in cost.
-    verbose:
-        If True, prints training progress.
-
-    Attributes
-    ----------
-    weights_:
-        Learned weights including intercept (shape: n_features + 1, ).
-    cost_history_:
-        History of cost values recorded during training.
-    n_features_in_:
-        Number of features seen during fit.
-    is_fitted_:
-        Flag indicating whether the model has been fitted.
-    """
+    
 
     def __init__(
         self,
@@ -75,19 +42,7 @@ class LinearRegressionGD:
         self.is_fitted_: bool = False
 
     def fit(self, X: pd.DataFrame | np.ndarray | pd.Series, y: pd.Series | np.ndarray) -> "LinearRegressionGD":
-        """Fit the linear regression model using batch gradient descent.
-
-        Parameters
-        ----------
-        X:
-            Feature matrix (m, n).
-        y:
-            Target vector (m, ).
-
-        Returns
-        -------
-        self
-        """
+        
         X_arr = to_numpy_2d(X)
         y_arr = to_numpy_2d(y).reshape(-1)
 
@@ -113,17 +68,7 @@ class LinearRegressionGD:
         return self
 
     def predict(self, X: pd.DataFrame | np.ndarray | pd.Series) -> np.ndarray:
-        """Make predictions using the learned weights.
-
-        Parameters
-        ----------
-        X:
-            Feature matrix (m, n) with the same number of features used in fit.
-
-        Returns
-        -------
-        Array of predictions shape (m, ).
-        """
+        
         if not self.is_fitted_ or self.weights_ is None:
             raise RuntimeError("Model is not fitted. Call `fit` first.")
 
@@ -139,5 +84,5 @@ class LinearRegressionGD:
         return preds
 
     def mean_squared_error(self, y_true: pd.Series | np.ndarray, y_pred: np.ndarray) -> float:
-        """Convenience wrapper for MSE metric."""
+        
         return mean_squared_error(y_true, y_pred)
