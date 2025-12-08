@@ -1,15 +1,9 @@
-"""Validation helpers for input arrays."""
-
 from __future__ import annotations
 
 import numpy as np
 
 
 def validate_xy(X: np.ndarray, y: np.ndarray) -> None:
-    """Validate shapes and finiteness of X and y.
-
-    Raises ValueError on invalid inputs.
-    """
     if X.ndim != 2:
         raise ValueError("X must be a 2D array")
     if y.ndim != 1:
